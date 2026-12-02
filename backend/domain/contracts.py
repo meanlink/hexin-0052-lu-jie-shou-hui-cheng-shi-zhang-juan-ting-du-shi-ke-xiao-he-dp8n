@@ -20,3 +20,12 @@ class Budget(BaseModel):
 class MarkCheck(BaseModel):
     mark: Code
     actual_ms: Millis
+
+
+class WithdrawCheck(BaseModel):
+    mark: Code
+    reason: Annotated[str | None, Field(max_length=200)] = None
+
+
+class ReplanCheck(BaseModel):
+    retrace_id: Annotated[int | None, Field(ge=1)] = None
